@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Management</title>
+
+<style>
+/* Body with soft pastel background like Add page */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f8d7da, #fff0f2); /* light pink gradient */
+}
+
+/* Center container */
+div {
+    padding: 30px 40px;
+    background: #ffffff;
+    width: 450px;
+    margin: 80px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Headings */
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Buttons styling */
+button {
+    padding: 10px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #ffb6b9, #ffdde1); /* soft pink gradient */
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ffa3a9, #ffd6dd);
+}
+
+/* Optional: remove default link styles */
+a {
+    text-decoration: none;
+}
+</style>
+
+</head>
+<body>
+<div>
+    <h1>Employee Management Table</h1>
+    <h3 th:text=${message}></h3>
+    <a href="add"><button> Add Record </button></a>
+    <a href="view"><button> View Record </button></a>
+</div>
+</body>
+</html>

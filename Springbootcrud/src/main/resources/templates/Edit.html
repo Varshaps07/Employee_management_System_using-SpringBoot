@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f8d7da;   /* Light Pink Background */
+    margin: 0;
+    padding: 0;
+}
+
+div[align="center"] {
+    margin-top: 40px;
+}
+/* BACK button outside the form */
+.outside-back-btn {
+    width: 150px;
+    padding: 10px;
+    background: #6f42c1;      /* Purple */
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+
+    /* Smooth hover animation */
+    transition: background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.outside-back-btn:hover {
+    background: #5930a8;      /* Darker purple */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(89,48,168,0.4);
+}
+
+
+form {
+    background: #ffffff;
+    padding: 25px 35px;
+    width: 350px;  
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;  /* Smooth animation */
+}
+.outside-back-btn {
+    width: 150px;
+    padding: 10px;
+    background: linear-gradient(135deg, #ffe9d6, #ffdbc2);
+    color: #9c4d0f;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+
+    transition: background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+/* ADD DETAILS Button */
+form button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #ffe9d6, #ffdbc2); /* soft light gradient */
+    color: #9c4d0f;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form button:hover {
+    background: linear-gradient(135deg, #ffd9b8, #ffcba0); /* hover gradient */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(255, 180, 120, 0.4);
+}
+
+form {
+  background: linear-gradient(135deg, #fdfdfd, #f5f9ff);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  width: 350px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+
+.outside-back-btn:hover {
+    background: linear-gradient(135deg, #ffe1c8, #ffd2b2);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(255, 200, 150, 0.45);
+}
+
+form:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+
+table td {
+    padding: 10px 0;
+}
+
+label {
+    font-size: 14px;
+    font-weight:
+
+</style>
+</head>
+<body>
+<div align="center">
+
+
+<form action="/update" method="post">
+<input type="hidden" name ="id" th:value="${emps.id}">
+<table>
+<tr>
+<td> <label for="name">Name:</label></td>
+<td><input type="text" id="name" name="name" th:value="${emps.name}" placeholder="enter name"></td>
+</tr>
+
+
+<tr>
+<td> <label for="mobile">Mobile:</label></td>
+<td><input type="number" id="mobile" name="mobile" th:value="${emps.mobile}"placeholder="enter mobile"></td>
+</tr>
+
+<tr>
+<td> <label for="salary">Salary:</label></td>
+<td><input type="number" id="salary" name="salary" th:value="${emps.salary}"placeholder="enter salary"></td>
+</tr>
+
+
+
+<tr>
+<td> <label for="dept">Department:</label></td>
+<td><input type="text" id="dept" name="dept" th:value="${emps.dept}"placeholder="enter department"></td>
+</tr>
+
+<tr>
+<td> <label for="doj">DOJ:</label></td>
+<td><input type="date" id="doj" name="doj" th:value="${emps.doj}" ></td>
+</tr>
+
+<tr> <td>
+<button type="submit" > UPDATE DETAILS</button></td></tr>
+
+</table>
+
+
+</form>
+<a href="main"><button class="outside-back-btn">BACK</button></a>
+</div>
+</body>
+</html>

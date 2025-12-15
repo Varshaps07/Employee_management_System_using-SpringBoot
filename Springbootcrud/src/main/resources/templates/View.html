@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Management System</title>
+
+<style>
+  /* Body & heading */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    color: #333;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  /* Table container */
+  .table-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+  }
+
+  /* Table styles */
+  table {
+    width: 90%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  th, td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  th {
+    background-color: #4CAF50;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  tr:hover {
+    background-color: #e8f4fa;
+  }
+
+  /* Button styling */
+  button {
+    padding: 6px 12px;
+    margin: 2px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  button.edit {
+    background-color: #2196F3;
+  }
+
+  button.delete {
+    background-color: #f44336;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>EMPLOYEE MANAGEMENT SYSTEM</h1>
+
+<div class="table-container">
+  <table>
+    <tr>
+      <th>NAME</th>
+      <th>MOBILE</th>
+      <th>SALARY</th>
+      <th>DEPARTMENT</th>
+      <th>DOJ</th>
+      <th>ACTION</th>
+    </tr>
+   
+    
+
+    <tr th:each="empp: ${list}">
+      <td th:text="${empp.name}"></td>
+      <td th:text="${empp.mobile}"></td>
+      <td th:text="${empp.salary}"></td>
+      <td th:text="${empp.dept}"></td>
+      <td th:text="${empp.doj}"></td>
+      <td>
+           <a th:href="'/edit/'+ ${empp.id}">
+           <button class="edit">EDIT</button></a>
+        <a th:href="'/delete/'+ ${empp.id}">
+          <button class="delete">DELETE</button>
+        </a>
+      </td>
+    </tr>
+    <a href="main"><button > back</button></a>
+
+  </table>
+  
+</div>
+
+</body>
+</html>
