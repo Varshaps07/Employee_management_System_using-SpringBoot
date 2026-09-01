@@ -13,11 +13,10 @@ public class Employee {
 	@Id
 	@GeneratedValue(strategy =  GenerationType.IDENTITY)
 	private Integer id;
-	
-	private  String name;
+	private String name;
 	private Long mobile;
-	private Double salary;
-	private String dept;
+    private Integer salary; 	
+    private String dept;
 	private LocalDate doj;
 	
 

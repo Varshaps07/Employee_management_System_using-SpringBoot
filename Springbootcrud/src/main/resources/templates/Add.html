@@ -82,6 +82,23 @@ form button:hover {
     box-shadow: 0 4px 10px rgba(255, 180, 120, 0.4);
 }
 
+
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    outline: none;
+}
+
+select:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+}
+
 form {
   background: linear-gradient(135deg, #fdfdfd, #f5f9ff);
   padding: 25px;
@@ -120,40 +137,82 @@ label {
 
 <form action="add" method="post">
 <table>
-<tr>
-<td> <label for="name">Name:</label></td>
-<td><input type="text" id="name" name="name" placeholder="enter name"></td>
-</tr>
-
 
 <tr>
-<td> <label for="mobile">Mobile:</label></td>
-<td><input type="number" id="mobile" name="mobile" placeholder="enter mobile"></td>
-</tr>
-
-<tr>
-<td> <label for="salary">Salary:</label></td>
-<td><input type="number" id="salary" name="salary" placeholder="enter salary"></td>
-</tr>
-
-
-
-<tr>
-<td> <label for="dept">Department:</label></td>
-<td><input type="text" id="dept" name="dept" placeholder="enter department"></td>
+    <td><label for="name">Name:</label></td>
+    <td>
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="Enter Name"
+               required
+               minlength="3"
+               maxlength="30"
+  pattern="[A-Za-z ]{3,30}"
+               title="Name should contain only alphabets">
+    </td>
 </tr>
 
 <tr>
-<td> <label for="doj">DOJ:</label></td>
-<td><input type="date" id="doj" name="doj" ></td>
+    <td><label for="mobile">Mobile:</label></td>
+    <td>
+        <input type="text"
+               id="mobile"
+               name="mobile"
+               placeholder="Enter Mobile Number"
+               required
+               maxlength="10"
+            
+               title="Enter a valid 10-digit mobile number">
+    </td>
 </tr>
 
-<tr> <td>
-<button > ADD DETAILS</button></td></tr>
+<tr>
+    <td><label for="salary">Salary:</label></td>
+    <td>
+        <input type="number"
+               id="salary"
+               name="salary"
+               placeholder="Enter Salary"
+               required
+               min="10000"
+               step="1"
+               title="Salary should be at least 10000">
+    </td>
+</tr>
+
+<tr>
+    <td><label for="dept">Department:</label></td>
+    <td>
+        <select id="dept" name="dept" required>
+            <option value="">-- Select Department --</option>
+            <option value="Java Developer">Java Developer</option>
+            <option value="React Developer">React Developer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="Testing">Testing</option>
+            <option value="DevOps">DevOps</option>
+            <option value="HR">HR</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td><label for="doj">DOJ:</label></td>
+    <td>
+        <input type="date"
+               id="doj"
+               name="doj"
+               required>
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2" align="center">
+        <button type="submit">ADD DETAILS</button>
+    </td>
+</tr>
 
 </table>
-
-
 </form>
 <a href="main"><button class="outside-back-btn">BACK</button></a>
 </div>
